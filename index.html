@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; direction: rtl;}
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; direction: rtl;}
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: right; transition: 0.3s; font-weight: 600; color: #555; position: relative; font-family: 'Cairo', sans-serif;}
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">HR & Management Exam</h3>
+        <p>30 MCQs | Applied Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "أساسيات التدريب - الفصول 1، 2، 3"; 
+
+    const mcqQuestions = [
+        { 
+            question: "الجهود الهادفة لتزويد الموظف بالمعلومات التي تكسبه مهارة أداء العمل وتطويره ليزيد كفاءته الحالية أو إعداده لأعمال مستقبلية، يُعرف بـ:", 
+            options: ["التخطيط الاستراتيجي", "التدريب (Training)", "تحديد الاحتياجات", "التغذية الراجعة"], 
+            correct: 1, 
+            explanation: "بص يا بطل، ده التعريف الأساسي للتدريب في المنهج. التدريب هو نشاط بيهدف لتغيير سلوك الفرد وتنمية قدراته عشان يحقق أهداف المنظمة سواء في شغله الحالي أو لوظيفة أعلى قدام. [المصدر: الفصل الأول - ماهية التدريب]",
+            difficulty: "easy"
+        },
+        { 
+            question: "أي من الآتي يُعتبر من (المدخلات المعنوية) في نظام التدريب؟", 
+            options: ["المباني والآلات", "المتدربون والمدربون", "النظريات والمعلومات والأفكار", "تحسين الإنتاجية"], 
+            correct: 2, 
+            explanation: "ركز معايا هنا، المدخلات (Inputs) متقسمة تلات حاجات: مادية (مباني وآلات)، بشرية (مدربين ومتدربين)، ومعنوية (Intangible) زي النظريات والأفكار والمعلومات اللي بنستخدمها في التدريب. [المصدر: الفصل الأول - نظام التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية (Applied Case): مدير موارد بشرية يراجع نتائج دورة تدريبية ليكتشف ما إذا كانت قد حققت أهدافها في تقليل تكاليف الإنتاج. في أي مرحلة من (عمليات التدريب) يقع هذا الإجراء؟", 
+            options: ["مرحلة التحضير", "مرحلة التنفيذ", "مرحلة متابعة وتقويم التدريب", "مرحلة تحديد الاحتياجات"], 
+            correct: 2, 
+            explanation: "التشخيص الإداري هنا واضح جداً! طالما المدير بيشوف التدريب حقق أهدافه ولا لأ (Evaluating outcomes)، يبقى هو في المرحلة التالتة من العمليات وهي (متابعة وتقويم التدريب) للتأكد إن العملية ماشية زي ما اتخطط ليها. [المصدر: الفصل الأول - نظام التدريب]",
+            difficulty: "hard"
+        },
+        { 
+            question: "من فوائد التدريب (للمنظمة) Organization Benefits:", 
+            options: ["تحسين الاتصال بين الأفراد", "تعميق الإحساس بالرضا الوظيفي", "تحسين الربحية وزيادة الإنتاجية", "تطوير الثقة بالنفس للفرد"], 
+            correct: 2, 
+            explanation: "خلي بالك، المنهج قسم الفوايد لـ 3 حاجات: فوايد للمنظمة، فوايد للعلاقات الإنسانية، وفوايد للفرد. (الربحية وزيادة الإنتاجية) دي فوايد بتعود مباشرة على المنظمة ككل (Organization). [المصدر: الفصل الأول - أهمية التدريب]",
+            difficulty: "easy"
+        },
+        { 
+            question: "مبدأ التدريب الذي ينص على الانتقال من السهل للصعب ومن النظري للتطبيق العملي يُسمى:", 
+            options: ["الاستمرارية", "التدرج", "المشاركة", "الواقعية"], 
+            correct: 1, 
+            explanation: "يا دكتور، من أهم مبادئ التدريب هو (التدرج)، يعني ناخد المتدرب خطوة خطوة، من الحاجة السهلة المألوفة للحاجة الصعبة، ومن الكلام النظري للشغل العملي. [المصدر: الفصل الأول - مبادئ التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية: قررت إحدى الشركات عمل دورة تدريبية لموظف تم اختياره ليصبح (رئيس قسم) لتعليمه مهارات القيادة. ما هو نوع التدريب من حيث (الهدف) في هذه الحالة؟", 
+            options: ["تدريب لتجديد المعلومات", "تدريب المهارات", "التدريب السلوكي", "التدريب للترقية"], 
+            correct: 3, 
+            explanation: "الحالة هنا واضحة وضوح الشمس! الموظف رايح يمسك منصب أعلى (رئيس قسم)، وبالتالي الهدف من التدريب هنا هو إعداده للمنصب الجديد، وده بنسميه (التدريب للترقية). [المصدر: الفصل الأول - أنواع التدريب]",
+            difficulty: "hard"
+        },
+        { 
+            question: "مرحلة التفكير التي تسبق تنفيذ أي عمل تدريبي واتخاذ القرارات اللازمة لتحديد أهدافه والموارد اللازمة، تُعرف بـ:", 
+            options: ["تقييم التدريب", "تحديد الاحتياجات التدريبية", "تخطيط التدريب (Training Planning)", "التدريب التأسيسي"], 
+            correct: 2, 
+            explanation: "بص يا بطل، أي تفكير مسبق بيحدد الأهداف والموارد واختيار الاستراتيجية الأفضل قبل التنفيذ، ده تعريف (تخطيط التدريب). شغل عشوائي من غير تخطيط مش هيجيب نتيجة! [المصدر: الفصل الثاني - مفهوم تخطيط التدريب]",
+            difficulty: "easy"
+        },
+        { 
+            question: "تتكون المرحلة الأولى من إعداد خطة التدريب من عدة خطوات فرعية، الخطوة الأولى منها هي:", 
+            options: ["تصميم التدريب", "تحديد أهداف التدريب (فنية، إدارية، مالية)", "تنفيذ التدريب", "تحديد تكلفة البرامج"], 
+            correct: 1, 
+            explanation: "أول حاجة في وضع استراتيجية التدريب (المرحلة الأولى) هي (تحديد أهداف التدريب) سواء تطوير قدرات فنية، أو إدارية ومالية، أو تدريب المدرب نفسه. لازم نعرف إحنا رايحين فين الأول. [المصدر: الفصل الثاني - كيفية إعداد خطة التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية: شركة تقوم بتدريب جميع العاملين بمختلف أعمالهم على (برامج في اللغة الإنجليزية والحاسب وقانون العمل). هذا التدريب يقع تحت أي مستوى؟", 
+            options: ["المستوى الأول", "المستوى الثاني", "المستوى الثالث", "المستوى الرابع"], 
+            correct: 0, 
+            explanation: "دقق في الكلام يا دكتور، طالما قالك (جميع العاملين بمختلف أعمالهم) وبيديهم إنجليزي وحاسب وقانون عمل، ده على طول (المستوى الأول) من مستويات التدريب اللي بتقدمه المنظمة. المستوى التاني للإدارة الوسطى، والتالت للإدارة العليا. [المصدر: الفصل الثاني - أنواع التدريب]",
+            difficulty: "hard"
+        },
+        { 
+            question: "الخطوة الرابعة والأخيرة في كيفية إعداد خطة التدريب هي:", 
+            options: ["تحديد الاحتياجات التدريبية", "تصنيف البرامج التدريبية", "تحديد أنواع التدريب", "تحديد تكلفة البرامج التدريبية"], 
+            correct: 3, 
+            explanation: "عملية التخطيط للتدريب بتمر بـ 4 مراحل رئيسية: 1- الاستراتيجية، 2- تحديد الأنواع والمستويات، 3- تصنيف البرامج، و 4- تحديد التكلفة بتاعت البرامج التدريبية عشان الميزانية. [المصدر: الفصل الثاني - كيفية إعداد خطة التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "التفاوت بين (ما هو كائن) وما (يجب أن يكون) أو الفرق بين الواقع والمفروض يسمى بـ:", 
+            options: ["تخطيط التدريب", "الاحتياجات التدريبية (Training Needs)", "المخرجات التدريبية", "التغذية الراجعة"], 
+            correct: 1, 
+            explanation: "بص يا دكتور، الفجوة (Gap) بين الأداء الفعلي للموظف دلوقتي، والأداء اللي إحنا عايزينه يوصله، هي دي بالظبط (الاحتياجات التدريبية)، وهي جوانب النقص اللي لازم نعالجها. [المصدر: الفصل الثالث - مفهوم تحديد الاحتياجات]",
+            difficulty: "easy"
+        },
+        { 
+            question: "تحديد المسافة بين المستوى الذي يكون فيه المتدرب قبل بدء التدريب والمستوى الذي نأمل وصوله إليه، يُعتبر من:", 
+            options: ["مبادئ التدريب", "أهمية تحديد الاحتياجات التدريبية", "أنواع التدريب", "أهداف المنظمة"], 
+            correct: 1, 
+            explanation: "من أهمية تحديد الاحتياجات إنها بتعرفنا إحنا فين وعايزين نروح فين، وبتساعدنا نحدد القدر المطلوب من المعلومات والخبرات لرفع كفاءة المتدرب (كمًا وكيفًا). [المصدر: الفصل الثالث - أهمية تحديد الاحتياجات]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية: قامت شركة بشراء (وحدة إنتاجية جديدة) وتحتاج إلى إعداد كوادر متكاملة لتشغيل وإدامة هذه الوحدة. ما هو نوع هذا الاحتياج التدريبي؟", 
+            options: ["احتياجات عادية", "احتياجات تشغيلية", "احتياجات تطويرية (Developmental Needs)", "احتياجات فردية"], 
+            correct: 2, 
+            explanation: "التشخيص هنا مبني على التجديد والتطوير! طالما في (وحدة فنية جديدة) أو تكنولوجيا جديدة دخلت الشركة وعايزين نعد كوادر ليها، دي تعتبر (احتياجات تطويرية) لزيادة فاعلية المنظمة في المستقبل. [المصدر: الفصل الثالث - أنواع الاحتياجات التدريبية]",
+            difficulty: "hard"
+        },
+        { 
+            question: "الاحتياجات للتدريب التي تكون (غير مخططة) وتحدث فجأة لحل مشكلة طارئة تُسمى:", 
+            options: ["احتياجات مستقبلية", "احتياجات عاجلة (آنية)", "احتياجات قريبة المدى", "احتياجات معرفية"], 
+            correct: 1, 
+            explanation: "لما نصنف الاحتياجات حسب (الفترة الزمنية)، عندنا الطارئ واللحظي اللي مش معمول حسابه وده اسمه (احتياجات عاجلة أو آنية غير مخططة). [المصدر: الفصل الثالث - أنواع الاحتياجات التدريبية]",
+            difficulty: "easy"
+        },
+        { 
+            question: "أي من الآتي يُعتبر من (مصادر) تحديد الاحتياجات التدريبية؟", 
+            options: ["المتدرب والرئيس المباشر", "اختصاصي التدريب والخبير المختص", "الإدارة العليا ومراكز التدريب", "جميع ما سبق"], 
+            correct: 3, 
+            explanation: "علشان نحدد إحنا محتاجين ندرب الناس على إيه، ممكن نسأل المتدرب نفسه، أو مديره المباشر، أو خبير، أو الإدارة العليا. كل دول يعتبروا مصادر موثوقة لجلب البيانات. [المصدر: الفصل الثالث - مصادر تحديد الاحتياجات]",
+            difficulty: "easy"
+        },
+        { 
+            question: "حالة إدارية: أراد مسؤول التدريب البدء في تحديد الاحتياجات التدريبية للموظفين بشكل علمي، فما هي (الخطوة الأولى) التي يجب أن يتخذها؟", 
+            options: ["عقد ندوة متخصصة", "التعرف على الأساليب المستخدمة سابقاً لحصر وتحديد الاحتياجات", "إعداد نموذج تحديد الاحتياج", "إجراء مقابلات شخصية"], 
+            correct: 1, 
+            explanation: "يا بطل التدريب، أول خطوة دايماً هي مراجعة الماضي! لازم نتعرف على (الأساليب المستخدمة سابقاً) لحصر وتحديد الاحتياجات عشان نبني عليها ونتفادى الأخطاء السابقة. دي الخطوة الأولى نصاً. [المصدر: الفصل الثالث - كيفية تحديد الاحتياجات]",
+            difficulty: "hard"
+        },
+        { 
+            question: "من مؤشرات البيئة التي لها (تأثير مباشر) على النشاط التدريبي وتسمى (البيئة الخاصة):", 
+            options: ["العوامل السياسية والتشريعية", "المنظمات المستفيدة والمؤسسات المنافسة", "المباني والمعدات التكنولوجية داخل المؤسسة", "الجوانب الاقتصادية"], 
+            correct: 1, 
+            explanation: "ركز في التقسيمة دي: البيئة العامة (تأثير غير مباشر زي الاقتصاد والسياسة)، البيئة الداخلية (جوه المؤسسة وممكن السيطرة عليها زي المعدات)، والبيئة الخاصة (تأثير مباشر زي المنظمات المستفيدة والمنافسين والجهات المانحة). [المصدر: الفصل الأول - نظام التدريب/البيئة]",
+            difficulty: "medium"
+        },
+        { 
+            question: "تخفيض الحوادث والاصابات والصراعات والضغوط في العمل يُعتبر من فوائد التدريب لـ:", 
+            options: ["المنظمة (Organization)", "العلاقات الإنسانية والمناخ التنظيمي", "الأفراد (Individuals)", "البيئة الخارجية"], 
+            correct: 0, 
+            explanation: "تقليل الحوادث والإصابات بيوفر تكاليف على المنظمة وبيحسن بيئة العمل العامة بتاعتها، ولذلك تم تصنيفها نصاً في المنهج تحت بند (فوائد التدريب للمنظمة). [المصدر: الفصل الأول - أهمية التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية: لاحظ مدير الموارد البشرية وجود مشاكل مستمرة في التواصل بين الأقسام وعدم وجود انسجام في العمل الجماعي، فقرر عمل برنامج تدريبي. ما الفائدة المتوقعة من هذا البرنامج؟", 
+            options: ["تحسين الربحية", "تحسين الاتصال وتنمية الإحساس بالعمل الجماعي", "الترقية للوظائف العليا", "مسايرة التطور التكنولوجي"], 
+            correct: 1, 
+            explanation: "التشخيص هنا مرتبط بـ (المناخ التنظيمي والعلاقات الإنسانية)! التدريب في الحالة دي هدفه تحسين الاتصال بين الأفراد والجماعات، تنمية العمل الجماعي، وتحقيق التماسك والانسجام. [المصدر: الفصل الأول - فوائد التدريب للعلاقات الإنسانية]",
+            difficulty: "hard"
+        },
+        { 
+            question: "أي مما يلي يُعد من الأهداف (السلوكية) للتدريب؟", 
+            options: ["زيادة الإنتاج والمبيعات", "مسايرة التطور التكنولوجي", "تعديل اتجاهات ودوافع العاملين وتنمية رغباتهم", "حماية الأفراد ذوي المهام الخطرة"], 
+            correct: 2, 
+            explanation: "الأهداف في التدريب متقسمة: اقتصادية (إنتاج ومبيعات)، تكنولوجية (مسايرة التقنيات)، وسلوكية (تعديل السلوك والاتجاهات، وتنمية روح الفريق، وخدمة العملاء). [المصدر: الفصل الأول - أهداف التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "التدريب الذي يتم (أثناء الخدمة) يُصنف ضمن أنواع التدريب من حيث:", 
+            options: ["الوقت", "الالتحاق بالعمل", "المكان", "الهدف"], 
+            correct: 1, 
+            explanation: "حسب تصنيفات أنواع التدريب: التدريب (قبل الالتحاق بالعمل) أو (أثناء الخدمة) ده تصنيف من حيث (الالتحاق بالعمل). متتلخبطش بينه وبين تصنيف (الوقت) اللي هو أثناء العمل أو خارج وقت العمل. [المصدر: الفصل الأول - أنواع التدريب]",
+            difficulty: "medium"
+        },
+        { 
+            question: "توقع المشكلات والعقبات التي تحول دون تنفيذ العمليات مما يمكن من الاستعداد للتعامل معها، هو من أهمية:", 
+            options: ["تقييم التدريب", "مبادئ التدريب", "تخطيط التدريب (Planning)", "مخرجات التدريب"], 
+            correct: 2, 
+            explanation: "يا دكتور، التخطيط السليم هو اللي بيخليك تتوقع المصايب قبل ما تحصل! من أهمية (تخطيط التدريب) إنه بيتوقع العقبات والمشاكل عشان تكون مستعد تتعامل معاها. [المصدر: الفصل الثاني - أهمية تخطيط التدريب]",
+            difficulty: "easy"
+        },
+        { 
+            question: "حالة إدارية: قامت المنظمة بإعداد حقائب تدريبية خاصة لربط المسار التدريبي بالمسار الوظيفي للعاملين. في أي مرحلة من مراحل إعداد الخطة التدريبية يتم ذلك؟", 
+            options: ["المرحلة الرابعة: تحديد التكلفة", "المرحلة الأولى: وضع استراتيجية التدريب", "المرحلة الثالثة: تصنيف البرامج", "المرحلة الثانية: تحديد أنواع التدريب"], 
+            correct: 1, 
+            explanation: "تكوين الحقائب التدريبية وربط المسار التدريبي بالمسار الوظيفي، ده جزء من التخطيط الاستراتيجي العالي، وبيتم في الخطوة الأولى من إعداد الخطة (وضع استراتيجية التدريب للمنظمة). [المصدر: الفصل الثاني - إعداد خطة التدريب]",
+            difficulty: "hard"
+        },
+        { 
+            question: "دورات تأهيل الموظفين الجدد، ودورات الترقي لرؤساء الأقسام، تُصنف تحت بند الاحتياجات:", 
+            options: ["التطويرية", "التشغيلية", "العادية (Ordinary Needs)", "العاجلة"], 
+            correct: 2, 
+            explanation: "حسب التصنيف التاني للاحتياجات: دورات تأهيل الجدد والترقية دي بنسميها (احتياجات عادية). أما السلامة وتحسين الأداء دي (تشغيلية)، والتكنولوجيا الجديدة دي (تطويرية). [المصدر: الفصل الثالث - أنواع الاحتياجات التدريبية]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية: للتعرف على الاحتياجات التدريبية، قام مختص التدريب بتحليل (معدل الإنتاجية، معدل الأداء، وتقارير الكفاية). ما هي الخطوة التي تمثل هذا الإجراء؟", 
+            options: ["الخطوة الأولى", "الخطوة الرابعة", "الخطوة السابعة", "الخطوة التاسعة"], 
+            correct: 1, 
+            explanation: "خطوات تحديد الاحتياجات التدريبية كتيرة (9 خطوات). الخطوة الرابعة تحديداً هي (التعرف على المؤشرات العامة) زي معدل الإنتاجية والأداء وتحليل المشكلات وتقارير الكفاية! دقة التشخيص هنا مطلوبة. [المصدر: الفصل الثالث - كيفية تحديد الاحتياجات]",
+            difficulty: "hard"
+        },
+        { 
+            question: "تعتبر بمثابة معلومات يقدمها النظام عن مخرجاته لمقارنتها مع الأهداف والمعايير بهدف ضبطها، هذا يسمى:", 
+            options: ["المدخلات المعنوية", "البيئة التكنولوجية", "التغذية الراجعة (Feedback)", "تصميم التدريب"], 
+            correct: 2, 
+            explanation: "التغذية الراجعة هي الترمومتر بتاع النظام. هي المعلومات اللي بترجعلك عشان تقارن المخرجات الفعلية بالمعايير اللي كنت حاططها وتظبط الأداء. [المصدر: الفصل الأول - نظام التدريب]",
+            difficulty: "easy"
+        },
+        { 
+            question: "يساهم تحديد الاحتياجات التدريبية في تخفيض النفقات من خلال:", 
+            options: ["زيادة عدد المدربين", "تحقيق أهداف التطوير بصورة شاملة ورفع كفاءة الأداء", "إلغاء التدريب الخارجي", "تقليل أجور المتدربين"], 
+            correct: 1, 
+            explanation: "لما بنحدد الاحتياجات صح، بندرب الناس على اللي محتاجينه بس، فده بيحقق أهداف التطوير، بيرفع الأداء، وبيزود الإنتاجية، وبالتالي بيخفض نفقات التدريب نفسه ونفقات العمليات. [المصدر: الفصل الثالث - أهمية تحديد الاحتياجات]",
+            difficulty: "medium"
+        },
+        { 
+            question: "حالة إدارية: يتم تدريب العاملين في موقع العمل نفسه بدلاً من إرسالهم لمراكز خارجية لتقليل التكاليف. يُسمى هذا النوع حسب طريقة التدريب بـ:", 
+            options: ["احتياجات لتدريب معرفي", "احتياجات للتدريب العملي في الموقع", "احتياجات فردية", "احتياجات قريبة المدى"], 
+            correct: 1, 
+            explanation: "طالما التدريب بيتم جوا بيئة العمل وعلى المكن أو الأدوات بتاعة الشغل، ده بنسميه حسب أسلوب وطريقة التدريب (احتياجات للتدريب العملي في الموقع On-the-job training). [المصدر: الفصل الثالث - أنواع الاحتياجات التدريبية]",
+            difficulty: "hard"
+        },
+        { 
+            question: "من التصنيفات لمستويات الاحتياجات التدريبية:", 
+            options: ["مستوى الأفراد والجماعات والتنظيم", "مستوى الإقليم والوطن والعالم", "كل ما سبق صحيح", "مستوى المبتدئين والخبراء فقط"], 
+            correct: 2, 
+            explanation: "بص يا دكتور، الاحتياجات بتتقسم لـ 6 مستويات تتدرج من الصغير للكبير: الأفراد، الجماعات، التنظيم (المنظمة)، الإقليم، الوطن، ثم مستوى العالم! [المصدر: الفصل الثالث - مستويات الاحتياجات التدريبية]",
+            difficulty: "easy"
+        },
+        { 
+            question: "تتضمن الخطوة الخامسة في عملية تحديد الاحتياجات التدريبية إعداد نماذج، ومنها:", 
+            options: ["نموذج تحديد الاحتياج ونموذج تحليل المهام ومعدل الأداء", "نموذج الأرباح والخسائر", "نموذج الهيكل التنظيمي للمنظمة", "نموذج تسويق المنتجات"], 
+            correct: 0, 
+            explanation: "الخطوة الخامسة بتشمل تحضير أسلحة مختص التدريب! وهي 3 نماذج: نموذج تحديد احتياج العاملين، نموذج تحليل المهام ومقارنتها بالمستهدف، ونموذج تجميعي لكل احتياجات العاملين. [المصدر: الفصل الثالث - كيفية تحديد الاحتياجات]",
+            difficulty: "medium"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
